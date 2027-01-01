@@ -1,0 +1,9 @@
+Package: com.custom.fakecamdot
+Name: FakeCamDot
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Fake front camera lens overlay for Dynamic Pill
+Maintainer: PC
+Author: PC
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
