@@ -1,0 +1,21 @@
+name: Build FakeCamDot
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          mkdir -p $HOME/theos/sdks
+          curl -LO https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz
+          tar -xJf iPhoneOS16.5.sdk.tar.xz -C $HOME/theos/sdks
+      - name: Build DEB
+        run: |
+          export THEOS=$HOME/theos
+          make package FINALPACKAGE=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FakeCamDot-deb
+          path: packages/*.deb
