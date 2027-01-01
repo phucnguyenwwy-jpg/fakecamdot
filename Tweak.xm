@@ -15,10 +15,10 @@ static void showFakeCam(void) {
     if (camWindow) return;
 
     CGFloat screenWidth = [UIScreen mainScreen].bounds.size.width;
-    // Kích cỡ chuẩn giống mắt camera Dynamic Island thật
-    CGFloat dotSize = 15.5;
-    CGFloat posX = (screenWidth / 2.0) + 40.0;
-    CGFloat posY = 12.5;
+    // Đã căn lại đúng tâm dọc (giữa viên thuốc) và lùi vào trong mép phải
+    CGFloat dotSize = 16.5;
+    CGFloat posX = (screenWidth / 2.0) + 31.0;
+    CGFloat posY = 17.5;
 
     camWindow = [[FakeCamWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     if (@available(iOS 13.0, *)) {
@@ -34,25 +34,21 @@ static void showFakeCam(void) {
     camWindow.backgroundColor = [UIColor clearColor];
     camWindow.userInteractionEnabled = NO;
 
-    // Lớp 1: Vỏ viền kim loại tối màu
+    // Lớp 1: Viền vòng ngoài rất mảnh, tối tự nhiên giống iPhone 15 Pro
     UIView *bezel = [[UIView alloc] initWithFrame:CGRectMake(posX, posY, dotSize, dotSize)];
     bezel.layer.cornerRadius = dotSize / 2.0;
-    bezel.backgroundColor = [UIColor colorWithRed:0.03 green:0.03 blue:0.05 alpha:1.0];
-    bezel.layer.borderWidth = 0.8;
-    bezel.layer.borderColor = [UIColor colorWithWhite:0.22 alpha:0.85].CGColor;
-    bezel.layer.shadowColor = [UIColor blackColor].CGColor;
-    bezel.layer.shadowOpacity = 0.6;
-    bezel.layer.shadowRadius = 1.5;
-    bezel.layer.shadowOffset = CGSizeZero;
+    bezel.backgroundColor = [UIColor colorWithRed:0.02 green:0.02 blue:0.04 alpha:1.0];
+    bezel.layer.borderWidth = 0.5;
+    bezel.layer.borderColor = [UIColor colorWithWhite:0.16 alpha:0.65].CGColor;
 
-    // Lớp 2: Lòng đen sâu bên trong
-    CGFloat innerSize = dotSize * 0.72;
+    // Lớp 2: Lòng đen sâu hun hút
+    CGFloat innerSize = dotSize * 0.74;
     UIView *inner = [[UIView alloc] initWithFrame:CGRectMake((dotSize - innerSize)/2.0, (dotSize - innerSize)/2.0, innerSize, innerSize)];
     inner.layer.cornerRadius = innerSize / 2.0;
-    inner.backgroundColor = [UIColor colorWithRed:0.01 green:0.01 blue:0.03 alpha:1.0];
+    inner.backgroundColor = [UIColor colorWithRed:0.005 green:0.005 blue:0.015 alpha:1.0];
 
-    // Lớp 3: Thấu kính quang học xanh tím (gradient chuyển sắc tạo chiều sâu)
-    CGFloat lensSize = innerSize * 0.68;
+    // Lớp 3: Thấu kính quang học xanh tím đậm dịu, có chiều sâu
+    CGFloat lensSize = innerSize * 0.66;
     UIView *lens = [[UIView alloc] initWithFrame:CGRectMake((innerSize - lensSize)/2.0, (innerSize - lensSize)/2.0, lensSize, lensSize)];
     lens.layer.cornerRadius = lensSize / 2.0;
     lens.clipsToBounds = YES;
@@ -63,20 +59,20 @@ static void showFakeCam(void) {
     grad.startPoint = CGPointMake(0.35, 0.35);
     grad.endPoint = CGPointMake(1.0, 1.0);
     grad.colors = @[
-        (id)[UIColor colorWithRed:0.22 green:0.38 blue:0.78 alpha:0.95].CGColor,
-        (id)[UIColor colorWithRed:0.08 green:0.12 blue:0.30 alpha:1.0].CGColor,
-        (id)[UIColor colorWithRed:0.02 green:0.02 blue:0.05 alpha:1.0].CGColor
+        (id)[UIColor colorWithRed:0.16 green:0.28 blue:0.62 alpha:0.90].CGColor,
+        (id)[UIColor colorWithRed:0.05 green:0.08 blue:0.22 alpha:1.0].CGColor,
+        (id)[UIColor colorWithRed:0.01 green:0.01 blue:0.02 alpha:1.0].CGColor
     ];
     [lens.layer addSublayer:grad];
 
-    // Lớp 4: 2 chấm phản quang đối xứng giống thấu kính thật
-    UIView *glare1 = [[UIView alloc] initWithFrame:CGRectMake(lensSize * 0.20, lensSize * 0.20, 2.2, 2.2)];
-    glare1.layer.cornerRadius = 1.1;
-    glare1.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.75];
+    // Lớp 4: Phản quang nhẹ tinh tế (không bị chói giả)
+    UIView *glare1 = [[UIView alloc] initWithFrame:CGRectMake(lensSize * 0.22, lensSize * 0.22, 1.8, 1.8)];
+    glare1.layer.cornerRadius = 0.9;
+    glare1.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.50];
 
-    UIView *glare2 = [[UIView alloc] initWithFrame:CGRectMake(lensSize * 0.62, lensSize * 0.60, 1.4, 1.4)];
-    glare2.layer.cornerRadius = 0.7;
-    glare2.backgroundColor = [UIColor colorWithRed:0.45 green:0.75 blue:1.0 alpha:0.55];
+    UIView *glare2 = [[UIView alloc] initWithFrame:CGRectMake(lensSize * 0.62, lensSize * 0.62, 1.2, 1.2)];
+    glare2.layer.cornerRadius = 0.6;
+    glare2.backgroundColor = [UIColor colorWithRed:0.35 green:0.60 blue:1.0 alpha:0.40];
 
     [lens addSubview:glare1];
     [lens addSubview:glare2];
